@@ -78,7 +78,7 @@ When you change your code, only the lock changes. The cards do not have to be sc
 
 | What | How many | Command |
 | --- | --- | --- |
-| Small tests (unit) | 62 | `npm test` |
+| Small tests (unit) | 58 | `npm test` |
 | Browser tests (phone and desktop) | 76 | `npx playwright test` |
 | Type check | 1 | `npx tsc --noEmit -p .` |
 
@@ -88,7 +88,6 @@ When you change your code, only the lock changes. The cards do not have to be sc
 flowchart LR
   UI["React and TypeScript"] --> Store["Browser storage"]
   UI --> Crypto["Web Crypto"]
-  UI -.-> API["Vercel server function: AI helper"]
   Tests["Vitest, Playwright, and axe"] -.-> UI
 ```
 
@@ -96,7 +95,6 @@ flowchart LR
 - **Vite 6** to build the app
 - **Tailwind CSS 4** for styles
 - **Web Crypto** for scrambling, which is built into the browser
-- **A Vercel server function** for the AI helper, so the secret key stays on the server
 - **Vitest, Playwright, and axe** for tests
 
 ## Run it on your computer
@@ -145,7 +143,6 @@ The app works on desktop and phone-sized browsers.
 Not done yet:
 
 - Not tested on real iPhones or Android phones with a screen reader
-- The AI helper is built, but no screen uses it yet
 - No sync and no backup. If you clear the browser data, everything is deleted
 - Cannot be installed on the home screen or used offline yet
 
